@@ -1,0 +1,40 @@
+﻿@* 1. Model mà View này nhận là danh sách sản phẩm *@
+@model IEnumerable<BaiTH10.Models.tbl_SanPham>
+
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="product-group">
+    <div class="row">
+
+        @foreach (var sanPham in Model)
+        {
+            <div class="m-5 col-lg-3 card mr-2 mt-2 text-center">
+                <div class=" card-product">
+
+           
+                    <img style="width:300px;height:350px;" class="card-img-top mt-2"
+                         src="@Url.Content("~/Content/HinhAnhSP/" + sanPham.HinhAnh)"
+                         alt="@sanPham.TenSP" />
+
+                    <div class="card-body">
+                        <h5 style="font-size:30px" class="card-title">@sanPham.TenSP</h5>
+
+                       
+                        @Html.ActionLink("Chi Tiết", "ChiTiet", "Home",
+                                       new { MaSach = sanPham.MaSanPham },
+                                       new { @class = "btn btn-warning" })
+
+                      
+                        @Html.ActionLink("Mua Hàng",
+                                       "ThemMatHang", "Home",
+                                       new { msp = sanPham.MaSanPham },
+                                       new { @class = "btn btn-primary d-block mt-2" })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

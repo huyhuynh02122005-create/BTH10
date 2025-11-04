@@ -1,0 +1,42 @@
+﻿@* 1. Model của View này là 1 sản phẩm ĐƠN LẺ (không phải List) *@
+@model BaiTH10.Models.tbl_SanPham
+
+@{
+    ViewBag.Title = Model.TenSP; // Đặt tiêu đề trang là tên sản phẩm
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            @* 2. Hiển thị ảnh (giống Index) *@
+            <img style="width:100%;" class="card-img-top"
+                 src="@Url.Content("~/Content/HinhAnhSP/" + Model.HinhAnh)"
+                 alt="@Model.TenSP" />
+        </div>
+
+        <div class="col-md-6">
+            @* 3. Hiển thị thông tin chi tiết *@
+            <h2>@Model.TenSP</h2>
+            <hr />
+
+            <p><strong>Mô tả:</strong> @Model.MoTa</p>
+            <p><strong>Số lượng tồn:</strong> @Model.SoLuongTon</p>
+
+            <h3 style="color: red;">
+                Giá: @String.Format("{0:0,0}", Model.DonGia) VNĐ
+            </h3>
+
+            <hr />
+
+            @* 4. Nút Mua Hàng (lấy từ Index) *@
+            @Html.ActionLink("Thêm vào giỏ",
+                           "ThemMatHang", "Home",
+                           new { msp = Model.MaSanPham },
+                           new { @class = "btn btn-primary btn-lg" })
+
+            @* 5. Nút quay lại *@
+            @Html.ActionLink("Quay lại danh sách", "Index", "Home", null, new { @class = "btn btn-secondary btn-lg" })
+        </div>
+    </div>
+</div>

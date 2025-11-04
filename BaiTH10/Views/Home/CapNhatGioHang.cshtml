@@ -1,0 +1,94 @@
+﻿@model BaiTH10.Models.GioHang
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Thông tin giỏ hàng đã chọn</h2>
+
+@if (Model.lst == null || Model.lst.Count == 0)
+{
+    <div class="alert alert-info">
+        Giỏ hàng của bạn đang trống.
+        @Html.ActionLink("Quay lại trang chủ để mua hàng", "Index", "Home")
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th>Mã sách</th>
+                <th>Tên sách</th>
+                <th>Ảnh</th>
+
+                @* 1. Đây là cột để cập nhật số lượng *@
+                <th style="width: 200px;">Số lượng</th>
+
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+                <th>Chi tiết</th>
+                <th>Xóa</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.lst)
+            {
+                <tr>
+                    <td>@item.sMaSach</td>
+                    <td>@item.sTenSach</td>
+                    <td>
+                        <img src="@Url.Content("~/Content/HinhAnhSP/" + item.sAnhBia)" alt="@item.sTenSach" style="width: 100px;" />
+                    </td>
+
+                    @* 2. Đây là Form để cập nhật số lượng (Sửa) *@
+                    <td>
+                        @using (Html.BeginForm("CapNhatGioHang", "Home", FormMethod.Post))
+                        {
+                            @* Gửi Mã Sản Phẩm (msp) đi một cách bí mật *@
+                            @Html.Hidden("msp", item.sMaSach)
+
+                            @* Ô để người dùng nhập số lượng mới *@
+                            <input type="number" name="soLuong" value="@item.iSoLuong" class="form-control" style="width: 80px; display: inline-block;" min="1" />
+
+                            @* Nút Sửa (để gửi Form đi) *@
+                            <input type="submit" value="Sửa" class="btn btn-sm btn-warning" />
+                        }
+                    </td>
+
+                    <td>@String.Format("{0:0,0}", item.dDonGia) VNĐ</td>
+                    <td>@String.Format("{0:0,0}", item.dThanhTien) VNĐ</td>
+
+                    <td>
+                        @Html.ActionLink("Chi tiết", "ChiTiet", "Home", new { msp = item.sMaSach }, new { @class = "btn btn-info" })
+                    </td>
+
+                    <td>
+                        @Html.ActionLink("Xóa", "XoaMatHang", "Home",
+                                       new { msp = item.sMaSach },
+                                       new { @class = "btn btn-danger" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            @* (Điều chỉnh colspan cho đúng với 8 cột) *@
+            <tr style="font-weight: bold; text-align: right; background-color: #f8f9fa;">
+                <td colspan="3">Tổng số mặt hàng:</td>
+                <td>@Model.SoMatHang()</td>
+                <td colspan="2">Tổng thành tiền:</td>
+                <td colspan="2">@String.Format("{0:0,0}", Model.TongThanhTien()) VNĐ</td>
+            </tr>
+            <tr style="font-weight: bold; text-align: right;">
+                <td colspan="3">Tổng số lượng sản phẩm:</td>
+                <td colspan="5">@Model.TongSoLuong()</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div style="margin-top: 20px;">
+        @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @class = "btn btn-primary" })
+        @Html.ActionLink("Đặt hàng", "DatHang", "DatHang", null, new { @class = "btn btn-success" })
+    </div>
+}

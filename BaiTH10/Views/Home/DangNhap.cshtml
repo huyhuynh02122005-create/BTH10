@@ -1,0 +1,44 @@
+﻿@model IEnumerable<BaiTH10.Models.tbl_KhachHang>
+
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Đăng nhập</h2>
+
+@using (Html.BeginForm("DangNhap", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <fieldset>
+        <legend>Thông tin đăng nhập</legend>
+
+        <div>
+            <label>Tên khách hàng:</label>
+            <div>
+                <input type="text" name="txtName" required />
+            </div>
+        </div>
+
+        <br />
+
+        <div>
+            <label>Mật khẩu:</label>
+            <div>
+                <input type="password" name="txtPass" required />
+            </div>
+        </div>
+
+        <br />
+
+        <div>
+            <input type="submit" value="Đăng nhập" />
+        </div>
+    </fieldset>
+
+    if (ViewBag.ThongBao != null)
+    {
+        <p style="color: red; margin-top: 15px;">@ViewBag.ThongBao</p>
+    }
+}

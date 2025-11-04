@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="alert alert-success" role="alert">
+    <h4 class="alert-heading">Đặt hàng thành công!</h4>
+    <p>
+        Đơn hàng của quý khách đã được chúng tôi ghi nhận.
+        Chúng tôi sẽ liên hệ quý khách trong thời gian sớm nhất và giao hàng đúng hẹn.
+    </p>
+    <hr>
+    <p class="mb-0">
+        Cảm ơn quý khách đã mua hàng!
+        @Html.ActionLink("Quay về trang chủ", "Index", "Home")
+    </p>
+</div>
